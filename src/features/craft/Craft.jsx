@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { Flame, ShieldCheck, GitBranch } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Craft.css';
 
 export const Craft = () => {
@@ -20,19 +21,16 @@ export const Craft = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{craftSection.tag}</span>
           <span className="section-tag-label">{craftSection.label}</span>
+          <span className="jp-kanji-tag">匠</span>
         </div>
 
         {/* Massive Headline and Ogilvy Quote */}
         <div className="craft-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={craftSection.title}
+            kanji="匠の技"
             className="craft-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {craftSection.title}
-          </motion.h2>
+          />
 
           <p className="craft-quote font-mono">
             {craftSection.quote}

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { Sparkles, Terminal } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Curiosity.css';
 
 export const Curiosity = () => {
@@ -14,19 +15,16 @@ export const Curiosity = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{curiositySection.tag}</span>
           <span className="section-tag-label">{curiositySection.label}</span>
+          <span className="jp-kanji-tag">好奇心</span>
         </div>
 
         {/* Narrative layout with large typography */}
         <div className="curiosity-content-box">
-          <motion.h2 
+          <LiveSectionTitle
+            text={curiositySection.title}
+            kanji="好奇心"
             className="curiosity-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {curiositySection.title}
-          </motion.h2>
+          />
 
           <p className="curiosity-quote font-mono">
             {curiositySection.quote}
@@ -34,7 +32,7 @@ export const Curiosity = () => {
 
           <div className="curiosity-story">
             {curiositySection.paragraphs.map((para, idx) => (
-              <motion.p 
+              <motion.p
                 key={idx}
                 className="story-para"
                 initial={{ opacity: 0, y: 15 }}

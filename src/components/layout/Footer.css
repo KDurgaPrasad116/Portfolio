@@ -1,22 +1,43 @@
 .site-footer {
-  padding: 100px 0 60px;
+  padding: 72px 0 48px;
   background-color: var(--bg-black);
   border-top: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
 .footer-hero-brand {
-  margin-bottom: 80px;
+  margin-bottom: 44px;
   display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
-.footer-massive-text {
-  font-family: var(--font-sans);
-  font-size: clamp(64px, 15vw, 220px);
+.footer-hanko {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.footer-signature-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-signature-name {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 44px);
   font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  user-select: none;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.footer-signature-role {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .footer-bottom-row {

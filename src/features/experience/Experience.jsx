@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { Calendar, Compass } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Experience.css';
 
 export const Experience = () => {
@@ -14,19 +15,16 @@ export const Experience = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{journeySection.tag}</span>
           <span className="section-tag-label">{journeySection.label}</span>
+          <span className="jp-kanji-tag">軌跡</span>
         </div>
 
         {/* Section Header */}
         <div className="journey-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={journeySection.title}
+            kanji="軌跡"
             className="journey-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {journeySection.title}
-          </motion.h2>
+          />
           <span className="journey-subtitle">{journeySection.subtitle}</span>
         </div>
 

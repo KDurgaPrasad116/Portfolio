@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Principles.css';
 
 export const Principles = () => {
@@ -13,19 +14,16 @@ export const Principles = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{principlesSection.tag}</span>
           <span className="section-tag-label">{principlesSection.label}</span>
+          <span className="jp-kanji-tag">原則</span>
         </div>
 
         {/* Section Header */}
         <div className="principles-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={principlesSection.title}
+            kanji="原則"
             className="principles-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {principlesSection.title}
-          </motion.h2>
+          />
           <p className="principles-subtitle">{principlesSection.subtitle}</p>
         </div>
 

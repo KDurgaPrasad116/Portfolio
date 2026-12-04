@@ -1,0 +1,47 @@
+.zen-cursor-ring {
+  position: fixed;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 56, 56, 0.45);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.22s ease, height 0.22s ease, top 0.22s ease, left 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  mix-blend-mode: screen;
+}
+
+.zen-cursor-ring.is-hovering {
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border-color: rgba(255, 94, 54, 0.85);
+  background: rgba(255, 56, 56, 0.06);
+}
+
+.zen-cursor-dot {
+  position: fixed;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.05s linear, opacity 0.2s ease;
+}
+
+.zen-cursor-dot.is-hovering {
+  opacity: 0.4;
+}
+
+@media (pointer: coarse) {
+  .zen-cursor-ring,
+  .zen-cursor-dot {
+    display: none;
+  }
+}

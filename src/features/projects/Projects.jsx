@@ -2,10 +2,17 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { ArrowUpRight, Code2, Sparkles, FolderGit2 } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Projects.css';
 
 export const Projects = () => {
   const { projectsSection } = portfolioData;
+
+  const handleCardMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
 
   return (
     <section id="projects" className="projects-section">
@@ -14,19 +21,16 @@ export const Projects = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{projectsSection.tag}</span>
           <span className="section-tag-label">{projectsSection.label}</span>
+          <span className="jp-kanji-tag">作品</span>
         </div>
 
         {/* Section Header */}
         <div className="projects-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={projectsSection.title}
+            kanji="作品"
             className="projects-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {projectsSection.title}
-          </motion.h2>
+          />
 
           <p className="projects-desc">
             {projectsSection.description}
@@ -39,6 +43,7 @@ export const Projects = () => {
             <motion.div 
               key={project.id}
               className="project-row-card"
+              onMouseMove={handleCardMouseMove}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

@@ -33,6 +33,8 @@
   --font-mono: 'JetBrains Mono', 'GT Flexa Mono', monospace;
   --font-sans: 'Geist', 'Suisse Int\'l', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
   --font-display: 'Space Grotesk', 'Geist', sans-serif;
+  --font-jp-serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-jp-sans: 'Noto Sans JP', sans-serif;
 
   /* Layout */
   --site-max-width: 1360px;
@@ -186,4 +188,69 @@ button {
   background: none;
   font-family: inherit;
   color: inherit;
+}
+
+/* ===================================================================
+   Japanese Editorial Utilities (Neo-Tokyo / Wabi-Sabi Cyber)
+   =================================================================== */
+
+.font-jp {
+  font-family: var(--font-jp-serif);
+}
+
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.18em;
+}
+
+/* Traditional Hanko (判子) crimson stamp */
+.hanko-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--accent-red);
+  border-radius: 4px;
+  font-family: var(--font-jp-serif);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-red);
+  background: rgba(255, 56, 56, 0.06);
+  box-shadow: 0 0 14px rgba(255, 56, 56, 0.16), inset 0 0 8px rgba(255, 56, 56, 0.08);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease, background 0.35s ease;
+  user-select: none;
+}
+
+.hanko-seal:hover {
+  transform: rotate(-4deg) scale(1.08);
+  background: rgba(255, 56, 56, 0.16);
+  box-shadow: 0 0 22px rgba(255, 56, 56, 0.35), inset 0 0 12px rgba(255, 56, 56, 0.15);
+}
+
+/* Subtle Seigaiha (青海波) wave pattern overlay */
+.seigaiha-bg {
+  background-image: radial-gradient(circle at 100% 150%, transparent 24%, rgba(255, 56, 56, 0.03) 25%, rgba(255, 56, 56, 0.03) 28%, transparent 29%, transparent 36%, rgba(255, 56, 56, 0.025) 36%, rgba(255, 56, 56, 0.025) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, transparent 24%, rgba(255, 56, 56, 0.03) 25%, rgba(255, 56, 56, 0.03) 28%, transparent 29%, transparent 36%, rgba(255, 56, 56, 0.025) 36%, rgba(255, 56, 56, 0.025) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, transparent 10%, rgba(255, 56, 56, 0.025) 11%, rgba(255, 56, 56, 0.025) 14%, transparent 15%, transparent 24%, rgba(255, 56, 56, 0.03) 25%, rgba(255, 56, 56, 0.03) 28%, transparent 29%, transparent 36%, rgba(255, 56, 56, 0.025) 36%, rgba(255, 56, 56, 0.025) 40%, transparent 40%, transparent);
+  background-size: 64px 32px;
+}
+
+.jp-kanji-tag {
+  font-family: var(--font-jp-serif);
+  font-size: 12px;
+  color: rgba(255, 94, 54, 0.78);
+  letter-spacing: 0.14em;
+  margin-left: 6px;
+}
+
+/* Subtle Washi / Editorial Film Grain Overlay */
+.washi-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }

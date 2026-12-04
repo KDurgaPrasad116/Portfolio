@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { Cpu, Terminal, Layers, ArrowUpRight, FileDown } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './About.css';
 
 export const About = () => {
@@ -20,19 +21,16 @@ export const About = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{skillsSection.tag}</span>
           <span className="section-tag-label">{skillsSection.label}</span>
+          <span className="jp-kanji-tag">技術</span>
         </div>
 
         {/* Section Header */}
         <div className="skills-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={skillsSection.title}
+            kanji="技術"
             className="skills-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {skillsSection.title}
-          </motion.h2>
+          />
 
           <p className="skills-intro">
             {skillsSection.description}

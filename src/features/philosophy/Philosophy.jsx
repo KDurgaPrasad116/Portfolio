@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolioData } from '../../data/portfolioData';
 import { Compass, Hammer, Rocket, RefreshCw } from 'lucide-react';
+import { LiveSectionTitle } from '../../components/ui/LiveSectionTitle';
 import './Philosophy.css';
 
 export const Philosophy = () => {
@@ -22,19 +23,16 @@ export const Philosophy = () => {
         <div className="section-tag-wrapper">
           <span className="section-tag-number">{philosophySection.tag}</span>
           <span className="section-tag-label">{philosophySection.label}</span>
+          <span className="jp-kanji-tag">哲学</span>
         </div>
 
         {/* Section Header */}
         <div className="philosophy-header">
-          <motion.h2 
+          <LiveSectionTitle
+            text={philosophySection.title}
+            kanji="哲学"
             className="philosophy-title headline-gradient"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {philosophySection.title}
-          </motion.h2>
+          />
           <p className="philosophy-subtitle">{philosophySection.subtitle}</p>
         </div>
 

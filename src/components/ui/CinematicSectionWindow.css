@@ -1,0 +1,113 @@
+.torii-stage-window {
+  position: relative;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+/* Top Torii Gate Threshold Header */
+.torii-gate-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 28px;
+  padding-bottom: 4px;
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+  opacity: 0.28;
+  transform: translateY(14px) scale(0.95);
+  transition:
+    opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.torii-stage-window.phase-entering .torii-gate-header,
+.torii-stage-window.phase-open .torii-gate-header {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.torii-gate-header:hover .torii-gate-svg {
+  filter: drop-shadow(0 0 22px rgba(255, 56, 56, 0.45));
+}
+
+.torii-gate-svg {
+  width: min(320px, 82vw);
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(255, 56, 56, 0.22));
+  transition: filter 0.3s ease;
+}
+
+.torii-stage-badge {
+  margin-top: -4px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 94, 54, 0.72);
+}
+
+/* Stage Body & Emerging Content */
+.torii-stage-body {
+  position: relative;
+  overflow: hidden;
+}
+
+.torii-stage-content {
+  opacity: 0;
+  transform: scale(0.91) translateY(22px);
+  filter: blur(6px);
+  transition:
+    opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+    transform 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+    filter 1.35s ease 0.3s;
+}
+
+.torii-stage-window.phase-entering .torii-stage-content,
+.torii-stage-window.phase-open .torii-stage-content {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+}
+
+/* 3D Fly-Through Torii Gate Portal Overlay */
+.torii-portal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 60px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.82);
+  transform-origin: center 180px;
+}
+
+.torii-portal-svg {
+  width: min(560px, 92vw);
+  height: auto;
+  filter: drop-shadow(0 0 36px rgba(255, 56, 56, 0.45));
+}
+
+.torii-stage-window.phase-entering .torii-portal-overlay {
+  animation: toriiFlyThrough 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toriiFlyThrough {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.84) translateY(0);
+    filter: blur(0px);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(1.38) translateY(-10px);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.7) translateY(-28px);
+    filter: blur(8px);
+  }
+}

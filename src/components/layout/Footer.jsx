@@ -13,11 +13,18 @@ export const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="container">
-        {/* Giant brand callout */}
+        {/* Refined Editorial Signature Callout */}
         <div className="footer-hero-brand">
-          <span className="footer-massive-text headline-gradient">
-            {profile.handle}
-          </span>
+          <span className="hanko-seal footer-hanko" aria-hidden="true" title="KDP Seal">創</span>
+          <div className="footer-signature-group">
+            <span className="footer-signature-name headline-gradient">
+              {profile.handle}
+            </span>
+            <span className="footer-signature-role font-mono">
+              <span className="font-jp" style={{ color: 'var(--accent-red)', marginRight: '8px' }}>記録と創造</span>
+              {profile.role}
+            </span>
+          </div>
         </div>
 
         {/* Bottom meta row */}
@@ -27,7 +34,8 @@ export const Footer = () => {
               {profile.year} {profile.name} — All systems operational.
             </span>
             <span className="footer-subcopy font-mono">
-              Designed with dark editorial aesthetics.
+              <span className="font-jp" style={{ color: 'var(--accent-orange)', marginRight: '6px' }}>一期一会</span>
+              Designed with Neo-Tokyo dark editorial aesthetics.
             </span>
           </div>
 
