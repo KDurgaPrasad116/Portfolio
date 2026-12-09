@@ -8,7 +8,7 @@ export const portfolioData = {
     email: "kdurgaprasad1165@gmail.com",
     githubUrl: "https://github.com/KDurgaPrasad116",
     linkedInUrl: "https://www.linkedin.com/in/kdurgaprasad11",
-    resumeUrl: "/resume.pdf",
+    resumeUrl: "https://drive.google.com/file/d/1YyCZ5oH9d_I51csS8oa7rinjM_2IJyBh/view?usp=drive_link",
     headlineLine1: "Build at the frontier",
     headlineLine2: "shipping things that matter.",
     subheadline: "Engineering intelligent architectures, deep learning models, and production-grade full stack systems that solve real problems.",
